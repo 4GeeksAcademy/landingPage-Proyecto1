@@ -1,0 +1,513 @@
+:root {
+	--color-ivory: #f5f0e6;
+	--color-sand: #d5b991;
+	--color-clay: #b6754f;
+	--color-oxide: #7d3f2f;
+	--color-charcoal: #1e1a18;
+	--color-mist: #fffdf8;
+	--gradient-hero: radial-gradient(circle at 8% 20%, rgba(245, 240, 230, 0.85) 0%, rgba(245, 240, 230, 0) 48%),
+		radial-gradient(circle at 95% 10%, rgba(182, 117, 79, 0.3) 0%, rgba(182, 117, 79, 0) 45%),
+		linear-gradient(120deg, #efe4d4 0%, #f6f1e8 45%, #fefcf8 100%);
+	--shadow-soft: 0 14px 42px rgba(30, 26, 24, 0.12);
+	--shadow-card: 0 10px 24px rgba(30, 26, 24, 0.08);
+	--radius-sm: 0.75rem;
+	--radius-md: 1.2rem;
+	--radius-lg: 1.8rem;
+	--header-height: 4.75rem;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	font-family: "Manrope", "Segoe UI", sans-serif;
+	color: var(--color-charcoal);
+	background: var(--color-mist);
+	line-height: 1.55;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.page__skip-link {
+	position: absolute;
+	left: 0.75rem;
+	top: -3.5rem;
+	z-index: 1001;
+	padding: 0.7rem 1rem;
+	background: var(--color-charcoal);
+	color: var(--color-mist);
+	border-radius: var(--radius-sm);
+}
+
+.page__skip-link:focus-visible {
+	top: 0.75rem;
+}
+
+.site-header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 1000;
+	backdrop-filter: blur(10px);
+	background: rgba(255, 253, 248, 0.84);
+	border-bottom: 1px solid rgba(30, 26, 24, 0.09);
+}
+
+.site-header__inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	min-height: var(--header-height);
+	padding: 0.9rem 1rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.site-header__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+}
+
+.site-header__brand-mark {
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--color-mist);
+	background: var(--color-oxide);
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+}
+
+.site-header__brand-text {
+	font-family: "Bodoni Moda", Georgia, serif;
+	font-size: 0.95rem;
+	font-weight: 700;
+}
+
+.site-nav__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 0.7rem;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+.site-nav__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+	font-size: 0.84rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: rgba(30, 26, 24, 0.86);
+	padding: 0.35rem 0.2rem;
+	border-bottom: 2px solid transparent;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+	color: var(--color-oxide);
+	border-color: var(--color-oxide);
+}
+
+.page__main {
+	padding-top: var(--header-height);
+}
+
+.section {
+	position: relative;
+	min-height: 100vh;
+	scroll-margin-top: calc(var(--header-height) + 0.8rem);
+	padding: 1.4rem 1rem 2rem;
+	display: grid;
+	align-items: center;
+}
+
+.section__label {
+	margin: 0;
+	color: var(--color-oxide);
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+}
+
+.section__title {
+	margin: 0.6rem 0 1.1rem;
+	font-family: "Bodoni Moda", Georgia, serif;
+	font-size: clamp(1.9rem, 7vw, 3rem);
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.hero {
+	background: var(--gradient-hero);
+	gap: 1.35rem;
+}
+
+.hero__backdrop {
+	position: absolute;
+	inset: 14% 12% auto auto;
+	width: 38vw;
+	max-width: 230px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: rgba(125, 63, 47, 0.11);
+	filter: blur(3px);
+	pointer-events: none;
+}
+
+.hero__content {
+	position: relative;
+	z-index: 1;
+}
+
+.hero__eyebrow {
+	margin: 0;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--color-oxide);
+}
+
+.hero__title {
+	margin: 0.7rem 0 1rem;
+	font-family: "Bodoni Moda", Georgia, serif;
+	font-size: clamp(2.2rem, 9.5vw, 4rem);
+	line-height: 0.98;
+	text-wrap: balance;
+}
+
+.hero__description {
+	margin: 0;
+	max-width: 48ch;
+	font-size: 1rem;
+}
+
+.hero__cta {
+	margin-top: 1.35rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.78rem 1.15rem;
+	font-weight: 700;
+	color: var(--color-mist);
+	background: var(--color-charcoal);
+	border-radius: 999px;
+	transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+	transform: translateY(-2px);
+	background: #362f2b;
+}
+
+.hero__media {
+	margin: 0;
+	border-radius: var(--radius-lg);
+	overflow: clip;
+	box-shadow: var(--shadow-soft);
+	max-height: min(60vh, 580px);
+}
+
+.hero__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.about,
+.experience,
+.creations,
+.contact {
+	max-width: 1200px;
+	margin: 0 auto;
+	gap: 1.2rem;
+}
+
+.about__text {
+	margin: 0 0 1rem;
+	max-width: 62ch;
+}
+
+.about__meta {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 0.5rem;
+}
+
+.about__meta-item {
+	padding: 0.65rem 0.75rem;
+	border-left: 3px solid var(--color-sand);
+	background: rgba(213, 185, 145, 0.15);
+}
+
+.about__media {
+	margin: 0;
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	box-shadow: var(--shadow-card);
+}
+
+.experience__timeline {
+	display: grid;
+	gap: 0.9rem;
+}
+
+.experience-card {
+	padding: 1rem;
+	border-radius: var(--radius-md);
+	background: #fff;
+	box-shadow: var(--shadow-card);
+}
+
+.experience-card__year {
+	margin: 0;
+	color: var(--color-oxide);
+	font-weight: 700;
+	font-size: 0.88rem;
+}
+
+.experience-card__title {
+	margin: 0.35rem 0 0.55rem;
+	font-family: "Bodoni Moda", Georgia, serif;
+	font-size: 1.2rem;
+}
+
+.experience-card__text {
+	margin: 0;
+}
+
+.creations__intro {
+	margin: 0;
+	max-width: 62ch;
+}
+
+.creations__grid {
+	display: grid;
+	gap: 1rem;
+}
+
+.artwork {
+	background: #fff;
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	box-shadow: var(--shadow-card);
+}
+
+.artwork__image {
+	width: 100%;
+	aspect-ratio: 5 / 4;
+	object-fit: cover;
+}
+
+.artwork__body {
+	padding: 0.95rem;
+}
+
+.artwork__title {
+	margin: 0;
+	font-family: "Bodoni Moda", Georgia, serif;
+	font-size: 1.2rem;
+}
+
+.artwork__meta {
+	margin: 0.45rem 0;
+	color: rgba(30, 26, 24, 0.8);
+	font-weight: 600;
+}
+
+.artwork__text {
+	margin: 0;
+}
+
+.contact {
+	gap: 1.3rem;
+}
+
+.contact__panel {
+	padding: 1rem;
+	background: rgba(245, 240, 230, 0.8);
+	border-radius: var(--radius-md);
+}
+
+.contact__text {
+	margin: 0 0 1rem;
+}
+
+.contact__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 0.48rem;
+}
+
+.contact__key {
+	font-weight: 700;
+}
+
+.contact__link {
+	color: var(--color-oxide);
+	text-decoration: underline;
+	text-underline-offset: 0.2rem;
+}
+
+.contact-form {
+	display: grid;
+	gap: 0.85rem;
+	padding: 1rem;
+	background: #fff;
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-card);
+}
+
+.contact-form__field {
+	display: grid;
+	gap: 0.35rem;
+}
+
+.contact-form__label {
+	font-weight: 700;
+}
+
+.contact-form__input {
+	width: 100%;
+	border: 1px solid rgba(30, 26, 24, 0.35);
+	border-radius: 0.65rem;
+	background: #fff;
+	color: var(--color-charcoal);
+	padding: 0.7rem 0.75rem;
+	font: inherit;
+}
+
+.contact-form__input--area {
+	resize: vertical;
+}
+
+.contact-form__button {
+	border: 0;
+	border-radius: 999px;
+	padding: 0.78rem 1.15rem;
+	background: var(--color-oxide);
+	color: var(--color-mist);
+	font-size: 0.95rem;
+	font-weight: 700;
+	cursor: pointer;
+	justify-self: start;
+}
+
+.contact-form__button:hover,
+.contact-form__button:focus-visible {
+	background: #5b2b20;
+}
+
+.site-footer {
+	background: var(--color-charcoal);
+	color: var(--color-mist);
+	padding: 1.2rem 1rem;
+	text-align: center;
+}
+
+.site-footer__text {
+	margin: 0;
+	font-size: 0.9rem;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-clay);
+	outline-offset: 2px;
+}
+
+@media (min-width: 760px) {
+	.site-header__inner {
+		padding-inline: 1.45rem;
+	}
+
+	.site-nav__link {
+		font-size: 0.8rem;
+		padding-inline: 0.25rem;
+	}
+
+	.section {
+		padding: 2rem 1.45rem;
+	}
+
+	.hero {
+		grid-template-columns: 1.05fr 0.95fr;
+		column-gap: 1.4rem;
+	}
+
+	.hero__media {
+		max-height: min(72vh, 700px);
+	}
+
+	.about {
+		grid-template-columns: 1fr 0.9fr;
+		column-gap: 1.2rem;
+	}
+
+	.experience__timeline {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.creations__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.contact {
+		grid-template-columns: 1fr 1fr;
+		column-gap: 1.2rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	:root {
+		--header-height: 5rem;
+	}
+
+	.site-header__brand-text {
+		font-size: 1.1rem;
+	}
+
+	.site-nav__list {
+		gap: 1.35rem;
+	}
+
+	.section {
+		padding-inline: 2rem;
+	}
+
+	.creations__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
